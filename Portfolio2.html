@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Abdul Hayee | 26K-0026 - Portfolio</title>
+
+  <!-- viewport: mobile par page sahi size mein dikhane ke liye -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CSS: design/styling yahan likhte hain (colour, size, spacing) -->
+  <style>
+    /* html: scroll karte waqt link par narmi se jao (smooth) */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* body: poore page ki setting */
+    body {
+      font-family: Cambria, Georgia, serif;                 /* text ka font */
+      background: linear-gradient(to bottom, #ecf7ef, #cde6d5);  /* halka hara gradient background */
+      background-attachment: fixed;  /* scroll par background wahin rahe */
+      color: #1f2d27;                /* text ka colour (dark hara-grey) */
+      line-height: 1.7;              /* lines ke darmiyan jagah, parhna asan */
+      margin: 0;                     /* page ke bahar ki jagah zero */
+    }
+
+    /* header: sab se upar wala hissa (gehra hara) */
+    header {
+      background: linear-gradient(135deg, #022c22, #064e3b, #047857);  /* gehre se halke hare ka gradient */
+      color: white;                  /* text safed */
+      text-align: center;            /* text beech mein */
+      padding: 50px 20px 40px 20px;  /* andar ki jagah: upar, right, neeche, left */
+    }
+
+    /* NAAM (h1): TYPING ANIMATION - naam ek ek harf kar ke type hota hai */
+    header h1 {
+      font-family: "Courier New", monospace;  /* monospace font: har harf ki chorai barabar, isliye typing seedhi dikhti hai */
+      font-size: 32px;               /* naam ka size */
+      width: 18ch;                   /* chorai = 18 huroof (naam mein 18 harf hain). ch = ek harf ki chorai */
+      margin: 20px auto 5px auto;    /* upar 20, left-right auto (beech mein), neeche 5 */
+      white-space: nowrap;           /* naam ek hi line mein rahe */
+      overflow: hidden;              /* jo hissa abhi type nahi hua wo chhupa rahe */
+      border-right: 3px solid #fbbf24;  /* cursor (type karne wali line) */
+      /* do animations ek saath:
+         typing: poora chakkar 6 second ka (type hona, rukna, mitna), infinite = baar baar
+         blink: cursor baar baar chamakta hai */
+      animation: typing 6s infinite, blink 0.8s step-end infinite;
+    }
+
+    /* typing: ek chakkar mein naam type hota hai, ruk'ta hai, phir mit kar dobara shuru */
+    @keyframes typing {
+      0%   { width: 0; animation-timing-function: steps(18); }    /* shuru: khali. aage 18 kadam mein type */
+      50%  { width: 18ch; }                                       /* 3 second baad: poora naam type ho gaya */
+      80%  { width: 18ch; animation-timing-function: steps(18); } /* thora ruka raha, phir 18 kadam mein mitna shuru */
+      95%  { width: 0; }                                          /* naam poora mit gaya */
+      100% { width: 0; }                                          /* thora rukna, phir dobara shuru */
+    }
+
+    /* blink: cursor ka rang kabhi amber, kabhi transparent (gayab) */
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    header p {
+      margin: 0;
+      color: #fbbf24;                /* narangi-peela (amber) colour */
+      font-size: 18px;
+      /* tagline naam type hone ke baad (3.5 second ruk kar) neeche se upar aaye */
+      animation: fadeUp 1s ease-out 3.5s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* img: tasveer ki setting */
+    img {
+      width: 180px;                  /* tasveer ki chorai */
+      height: 180px;                 /* chorai ke barabar lambai = 1:1 square */
+      aspect-ratio: 1 / 1;           /* ratio 1:1 (square) pakka kar do */
+      object-fit: cover;             /* tasveer khinchti nahi, square mein fit hoti hai */
+      object-position: center 30%;   /* chehra beech mein rahe */
+      border-radius: 8px;            /* kinare thore narm (0 karenge to bilkul sharp) */
+      border: 4px solid #fbbf24;     /* tasveer ke gird amber frame */
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);  /* tasveer ke neeche saya */
+    }
+
+    /* nav: menu links */
+    nav {
+      background-color: #064e3b;     /* gehra hara */
+      text-align: center;
+      padding: 12px 10px;
+      position: sticky;              /* scroll karne par menu upar chipka rahe */
+      top: 0;                        /* page ke bilkul upar */
+      z-index: 10;                   /* baaki cheezon ke upar nazar aaye */
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 14px;                /* links ke darmiyan jagah */
+      text-decoration: none;         /* underline hata do */
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #fbbf24;                /* mouse upar aaye to amber ho jaye */
+    }
+
+    /* moving-text: chalne wale lafz ki patti (nav ke andar) */
+    .moving-text {
+      overflow: hidden;              /* jo lafz patti se bahar jaye wo chhup jaye */
+      white-space: nowrap;           /* text ek hi line mein rahe */
+      margin-top: 8px;               /* links aur patti ke darmiyan jagah */
+    }
+
+    .moving-text span {
+      display: inline-block;         /* taake animation (harkat) lag sake */
+      padding-left: 100%;            /* lafz patti ke bilkul right se shuru ho */
+      color: #fbbf24;                /* amber colour */
+      font-weight: bold;             /* mota text */
+      animation: move 10s linear infinite;  /* move animation, 10 second, ek rafter se, hamesha */
+    }
+
+    /* @keyframes: animation ka rasta (shuru se aakhir tak) */
+    @keyframes move {
+      0%   { transform: translateX(0); }      /* shuru: apni jagah */
+      100% { transform: translateX(-100%); }  /* aakhir: left side se bahar */
+    }
+
+    /* section: har part (About, Education, Skills, ...) */
+    section {
+      background-color: white;
+      width: 70%;                    /* page ki 70% chorai */
+      margin: 25px auto;             /* auto = beech mein */
+      padding: 25px 30px;
+      border-radius: 12px;           /* gol kinare */
+      border-left: 6px solid #f59e0b;  /* left side par narangi patti */
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);  /* halka saya */
+      scroll-margin-top: 90px;       /* link par jane se heading menu ke neeche na chhupe */
+    }
+
+    h2 {
+      color: #064e3b;
+      margin-top: 0;
+      border-bottom: 2px solid #f59e0b;  /* heading ke neeche narangi line */
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #d1ddd6; /* patli grey-hari line */
+      margin: 20px 0;
+    }
+
+    a {
+      color: #047857;
+      font-weight: bold;
+    }
+
+    /* skills: list ko gol (circular) dabbon ki shakal do */
+    ul {
+      list-style: none;              /* bullet points hata do */
+      padding: 0;
+      display: flex;                 /* dabbe ek row mein aayein */
+      flex-wrap: wrap;               /* jagah khatam ho to agli line mein chale jayein */
+      justify-content: center;       /* dabbe beech mein */
+      gap: 18px;                     /* dabbon ke darmiyan faasla */
+    }
+
+    li {
+      border-radius: 25px;           /* kinare gol (rounded): rectangle ke start aur end par thora circle */
+      background-color: #047857;     /* dabbe hare */
+      color: white;                  /* text safed */
+      border: 2px solid #f59e0b;     /* gird narangi frame */
+      padding: 10px 22px;            /* text ke gird andar ki jagah: upar-neeche 10, left-right 22 */
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);  /* halka saya */
+      transition: transform 0.3s;    /* hover par badalna 0.3 second mein narmi se ho */
+    }
+
+    li:hover {
+      background-color: #f59e0b;     /* mouse upar aaye to narangi ho jaye */
+      color: #1f2d27;
+      transform: scale(1.12);        /* dabba thora bara ho jaye */
+    }
+
+    footer {
+      background: linear-gradient(135deg, #022c22, #064e3b);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    /* @media: chhoti screen (mobile) par ye setting lagao */
+    @media (max-width: 700px) {
+      section {
+        width: 85%;                  /* mobile par section zyada chora */
+        padding: 20px;
+      }
+
+      nav a {
+        margin: 0 6px;
+      }
+
+      header h1 {
+        font-size: 20px;             /* mobile par naam chhota, taake poora aa jaye */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="image1.jpg" alt="Abdul Hayee ki tasveer">
+    <h1>Abdul Hayee Kamboh</h1>
+    <p>Artificial Intelligence Student</p>
+  </header>
+
+  <!-- NAV: menu. href="#about" matlab neeche id="about" wale section par jao -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+
+    <!-- div = dabba/patti. is ke andar span ka lafz chalta hai -->
+    <div class="moving-text">
+      <span>Academic Achiever</span>
+    </div>
+  </nav>
+
+  <!-- ABOUT section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am an Artificial Intelligence student at FAST National University of Computer and Emerging Sciences (FAST-NUCES) Karachi, with a strong interest in Artificial Intelligence, Machine Learning, and Emerging Technologies. I am passionate about learning how AI can be used to solve real-world problems and create meaningful solutions. Through my academic journey, I am developing my skills in programming, problem-solving, data analysis, and AI-related technologies. I enjoy working on projects, exploring new technologies, and continuously improving my technical and analytical skills. I am always eager to learn, collaborate with others, and gain practical experience. My goal is to build a strong career in Artificial Intelligence and contribute to innovative projects that make a positive impact.</p>
+  </section>
+
+  <!-- EDUCATION section -->
+  <section id="education">
+    <h2>Education</h2>
+
+    <h3>Government Boys Degree College Mehrabpur</h3>
+    <p>Jan 2023 – Feb 2025</p>
+    <p>Grade: XII | A-1 (83.91%)<br>
+       Grade: XI | A-1 (87.63%)</p>
+    <hr>   <!-- hr = seedhi line jo sections alag karti hai -->
+
+    <h3>Government Boys Higher Secondary School Mehrabpur</h3>
+    <p>Sep 2021 – Dec 2023</p>
+    <p>Grade: X | A-1 (80.00%)<br>
+       Grade: IX | A (76.27%)</p>
+    <hr>
+
+    <h3>Sindh Public High School Mehrabpur</h3>
+    <p>Secondary Education | Jan 2018 – May 2021</p>
+    <p>Grade: Class VI-VIII | Consistent Position Holder</p>
+    <hr>
+
+    <h3>Gct Hilal Public High School Mehrabpur</h3>
+    <p>Primary Education | 2013 – 2018</p>
+    <p>Grade: Class I-V | Consistent Position Holder</p>
+  </section>
+
+  <!-- SKILLS section -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <!-- ul = list, li = list ka ek item (yahan CSS ne unhe dabbon ki shakal di hai) -->
+    <ul>
+      <li>C & C++</li>
+      <li>HTML & CSS</li>
+      <li>Javascript</li>
+      <li>SQL Developer</li>
+      <li>MS Offices</li>
+    </ul>
+  </section>
+
+  <!-- PROJECTS section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <h3>1. 3D Rubik’s Cube Solver — C &amp; raylib</h3>
+    <p>Developed an interactive 3D Rubik’s Cube visualization and solving application in C using the raylib graphics library. Implemented cube state representation, face rotation mechanics, user camera/rotation controls, and move-sequence solving logic to visualize how a scrambled cube returns to its solved state.</p>
+  </section>
+
+  <!-- CONTACT section -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="abdulhayeekamboh77@gmail.com">abdulhayeekamboh77@gmail.com</a></p>
+    <!-- a = link. href = kahan jana hai -->
+    <p>Phone: <a href="tel:+923083691699">+92 308 3691699</a></p>
+    <p>Sociel Media: <a href="https://linktr.ee/abdulhayeekamboh">Linktree</a></p>
+  </section>
+
+  <!-- FOOTER: sab se neeche -->
+  <footer>
+    <p>2026 Abdul Hayee. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
